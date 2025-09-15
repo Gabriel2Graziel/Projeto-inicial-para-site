@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site de Vendas</title>
+    <link rel="stylesheet" href="../../public/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Site de Vendas</h1>
+            <nav>
+                <ul>
+                    <li><button class="tab-btn" data-tab="produtos">Produtos</button></li>
+                    <li><button class="tab-btn" data-tab="sobre">Sobre Nós</button></li>
+                    <li><button class="tab-btn" data-tab="contato">Contato</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="banner">
+        <div class="container">
+            <h2>Promoções Especiais</h2>
+            <p>Confira nossas ofertas imperdíveis!</p>
+        </div>
+    </section>
+    <main>
+        <section id="produtos" class="produtos tab-content" style="display:block;">
+            <div class="container">
+                <h2>Nossos Produtos</h2>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <img src="../../public/produto1.jpg" alt="Produto 1">
+                        <h3>Produto 1</h3>
+                        <p>Descrição breve do produto.</p>
+                        <span class="preco">R$ 99,90</span>
+                        <button>Comprar</button>
+                    </div>
+                    <div class="produto-card">
+                        <img src="../../public/produto2.jpg" alt="Produto 2">
+                        <h3>Produto 2</h3>
+                        <p>Descrição breve do produto.</p>
+                        <span class="preco">R$ 149,90</span>
+                        <button>Comprar</button>
+                    </div>
+                    <!-- Adicione mais produtos conforme necessário -->
+                </div>
+            </div>
+        </section>
+        <section id="sobre" class="sobre tab-content" style="display:none;">
+            <div class="container">
+                <h2>Sobre Nós</h2>
+                <p>
+                    Somos uma empresa dedicada a oferecer os melhores produtos para nossos clientes, com qualidade e preço justo.<br>
+                    Nossa missão é proporcionar uma experiência de compra simples, segura e satisfatória.<br>
+                    Conte conosco para encontrar o que você procura!
+                </p>
+            </div>
+        </section>
+        <section id="contato" class="contato tab-content" style="display:none;">
+            <div class="container">
+                <h2>Contato</h2>
+                <form id="form-contato">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" required></textarea>
+                    <button type="submit">Enviar</button>
+                </form>
+                <a href="https://wa.me/SEUNUMERO" target="_blank" class="whatsapp-btn">Fale pelo WhatsApp</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Site de Vendas. Todos os direitos reservados.</p>
+            <div style="margin-top:10px;">
+                <a href="https://facebook.com" target="_blank" style="color:#fff; margin-right:10px;">Facebook</a>
+                <a href="https://instagram.com" target="_blank" style="color:#fff; margin-right:10px;">Instagram</a>
+                <a href="https://wa.me/SEUNUMERO" target="_blank" style="color:#fff;">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Produto -->
+    <div id="modal-produto" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modal-img" src="" alt="Produto" />
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+            <span id="modal-preco" class="preco"></span>
+            <button id="modal-comprar">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script>
+    // Alternância de abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+            document.getElementById(this.dataset.tab).style.display = 'block';
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    // Deixe a primeira aba ativa no carregamento
+    document.querySelector('.tab-btn[data-tab="produtos"]').classList.add('active');
+
+    // Dados dos produtos
+    const produtos = [
+        {
+            img: "../../public/produto1.jpg",
+            title: "Produto 1",
+            desc: "Descrição detalhada do Produto 1. Aqui você pode colocar informações completas, especificações, benefícios e tudo que o cliente precisa saber.",
+            preco: "R$ 99,90"
+        },
+        {
+            img: "../../public/produto2.jpg",
+            title: "Produto 2",
+            desc: "Descrição detalhada do Produto 2. Aproveite para destacar diferenciais e condições especiais de compra.",
+            preco: "R$ 149,90"
+        }
+    ];
+
+    // Abrir modal ao clicar em Comprar
+    document.querySelectorAll('.produto-card button').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            const modal = document.getElementById('modal-produto');
+            document.getElementById('modal-img').src = produtos[idx].img;
+            document.getElementById('modal-title').textContent = produtos[idx].title;
+            document.getElementById('modal-desc').textContent = produtos[idx].desc;
+            document.getElementById('modal-preco').textContent = produtos[idx].preco;
+            modal.style.display = 'flex';
+        });
+    });
+    // Fechar modal
+    document.querySelector('.close-modal').onclick = function() {
+        document.getElementById('modal-produto').style.display = 'none';
+    };
+    window.onclick = function(event) {
+        const modal = document.getElementById('modal-produto');
+        if (event.target === modal) modal.style.display = 'none';
+    };
+
+    // Finalizar compra (exemplo: redirecionar para WhatsApp)
+    document.getElementById('modal-comprar').onclick = function() {
+        window.open('https://wa.me/SEUNUMERO?text=Olá! Tenho interesse neste produto.', '_blank');
+    };
+
+    // Formulário de contato
+    document.getElementById('form-contato').onsubmit = function(e) {
+        e.preventDefault();
+        alert('Mensagem enviada com sucesso! Em breve entraremos em contato.');
+        this.reset();
+    };
+    </script>
+</body>
+</html>
